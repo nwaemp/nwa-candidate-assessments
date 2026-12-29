@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Support Specialist Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate:      #1b2332;
+    --slate-mid:  #243044;
+    --slate-lite: #2e3d57;
+    --steel:      #3d4f6e;
+    --cream:      #f0ebe0;
+    --cream2:     #e6e0d4;
+    --muted:      #8a9ab5;
+    --border:     rgba(240,235,224,0.1);
+    --border2:    rgba(240,235,224,0.18);
+    --accent:     #c8a96e;
+    --accent2:    #e8cc96;
+    --accent-bg:  rgba(200,169,110,0.1);
+    --accent-bd:  rgba(200,169,110,0.3);
+    --green:      #4caf82;
+    --green-bg:   rgba(76,175,130,0.12);
+    --green-bd:   rgba(76,175,130,0.3);
+    --amber:      #d4973a;
+    --amber-bg:   rgba(212,151,58,0.12);
+    --amber-bd:   rgba(212,151,58,0.3);
+    --red:        #d45252;
+    --red-bg:     rgba(212,82,82,0.1);
+    --red-bd:     rgba(212,82,82,0.28);
+    --risk:       #e8724a;
+    --risk-bg:    rgba(232,114,74,0.1);
+    --risk-bd:    rgba(232,114,74,0.28);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--slate);
+    color: var(--cream);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* Crosshatch texture overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(240,235,224,0.015) 0px, rgba(240,235,224,0.015) 1px, transparent 1px, transparent 8px),
+      repeating-linear-gradient(-45deg, rgba(240,235,224,0.015) 0px, rgba(240,235,224,0.015) 1px, transparent 1px, transparent 8px);
+  }
+
+  /* ── HEADER ─────────────────────────────────── */
+  .header {
+    background: var(--slate-mid);
+    border-bottom: 1px solid var(--border2);
+    padding: 0 40px;
+    height: 60px;
+    display: flex; align-items: center; gap: 16px;
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .h-emblem {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: var(--accent);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .h-emblem span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700;
+    color: var(--slate); letter-spacing: 0.04em;
+  }
+
+  .h-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--cream);
+  }
+
+  .h-name small {
+    display: block;
+    font-size: 10px; font-weight: 400;
+    letter-spacing: 0.06em; color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .h-sep { width: 1px; height: 22px; background: var(--border2); }
+
+  .h-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .h-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+  .prog-strip {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 5px 14px;
+  }
+
+  .prog-num { font-family: 'Barlow Condensed', monospace; font-size: 12px; color: var(--muted); letter-spacing: 0.06em; }
+  .prog-track { width: 110px; height: 2px; background: rgba(255,255,255,0.08); border-radius: 1px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--accent); border-radius: 1px; transition: width 0.35s ease; width: 0%; }
+
+  /* ── MAIN ───────────────────────────────────── */
+  .main { max-width: 780px; margin: 0 auto; padding: 52px 24px 100px; position: relative; z-index: 1; }
+
+  /* ── WELCOME ────────────────────────────────── */
+  #screen-welcome { display: block; }
+
+  .w-overline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .w-overline::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  .w-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(30px, 5.5vw, 50px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    margin-bottom: 22px;
+  }
+
+  .w-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent2);
+  }
+
+  .w-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 1px;
+    max-width: 440px;
+    margin-bottom: 48px;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .stat {
+    flex: 1;
+    background: rgba(255,255,255,0.03);
+    padding: 14px 18px;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-val {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 26px;
+    color: var(--accent2);
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+
+  .stat-lbl {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* FORM */
+  .cform { max-width: 480px; margin-bottom: 40px; }
+
+  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+
+  .fg { display: flex; flex-direction: column; gap: 5px; }
+
+  .fg label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .fg input {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    padding: 9px 12px;
+    color: var(--cream);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .fg input:focus { border-color: var(--accent-bd); }
+  .fg input::placeholder { color: rgba(240,235,224,0.2); }
+
+  /* BUTTONS */
+  .btn-primary {
+    background: var(--accent);
+    color: var(--slate);
+    border: none; border-radius: 3px;
+    padding: 13px 30px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-primary:hover { background: var(--accent2); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    padding: 11px 22px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-ghost:hover { border-color: var(--border2); color: var(--cream); }
+
+  /* ── ASSESSMENT ─────────────────────────────── */
+  #screen-assessment { display: none; }
+
+  .sec-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 6px;
+  }
+
+  .sec-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--cream); margin-bottom: 4px;
+  }
+
+  .sec-sub {
+    font-size: 12px; color: var(--muted);
+    margin-bottom: 32px; font-weight: 300;
+  }
+
+  /* QUESTION */
+  .q-block { animation: qfade 0.22s ease both; }
+
+  @keyframes qfade {
+    from { opacity:0; transform: translateY(7px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .q-rule { height: 1px; background: var(--border); margin: 22px 0; }
+
+  .q-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 7px;
+  }
+
+  .q-text {
+    font-size: 15px; color: var(--cream);
+    line-height: 1.55; margin-bottom: 14px;
+    font-weight: 400;
+  }
+
+  /* LIKERT */
+  .lw { display: flex; gap: 5px; flex-wrap: wrap; }
+
+  .lo {
+    flex: 1 1 0; min-width: 82px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    padding: 9px 6px;
+    text-align: center; cursor: pointer;
+    font-size: 11px; color: var(--muted);
+    font-family: 'Barlow', sans-serif;
+    line-height: 1.3; transition: all 0.15s; user-select: none;
+  }
+
+  .lo:hover { background: var(--accent-bg); color: var(--cream); border-color: var(--accent-bd); }
+
+  .lo[aria-checked="true"] {
+    background: var(--accent-bg);
+    border-color: var(--accent-bd);
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  .l-ends {
+    display: flex; justify-content: space-between;
+    font-size: 10px; color: var(--muted);
+    margin-top: 5px; padding: 0 2px;
+    letter-spacing: 0.04em;
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+  }
+
+  /* SCENARIO */
+  .so-wrap { display: flex; flex-direction: column; gap: 6px; }
+
+  .so {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    padding: 12px 15px;
+    cursor: pointer; transition: all 0.15s; user-select: none;
+  }
+
+  .so:hover { background: var(--accent-bg); border-color: var(--accent-bd); }
+
+  .so[aria-checked="true"] { background: var(--accent-bg); border-color: var(--accent-bd); }
+
+  .so-letter {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1.5px solid var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.04em; transition: all 0.15s;
+  }
+
+  .so[aria-checked="true"] .so-letter { background: var(--accent); border-color: var(--accent); color: var(--slate); }
+  .so-text { font-size: 13px; color: var(--cream2); line-height: 1.5; }
+
+  /* NAV */
+  .q-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 22px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-info { font-size: 11px; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; }
+  .nav-btns { display: flex; gap: 10px; }
+
+
+  /* ── THANK YOU — production hidden-results pattern ───────── */
+  #screen-thankyou { display: none; }
+
+  .thank-card {
+    background: var(--slate-mid);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 42px 34px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .thank-icon {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: var(--green-bg);
+    border: 1px solid var(--green-bd);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px;
+    color: var(--green);
+    font-size: 26px;
+  }
+
+  .thank-h {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .thank-p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .submit-error {
+    display: none;
+    margin-top: 18px;
+    background: var(--red-bg);
+    border: 1px solid var(--red-bd);
+    color: var(--red);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  /* ── RESULTS ────────────────────────────────── */
+  #screen-results { display: none; }
+
+  .rt { text-align: center; padding: 40px 0 28px; }
+
+  .v-badge {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 20px; border-radius: 2px; margin-bottom: 16px;
+  }
+
+  .vb-hire   { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
+  .vb-review { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-bd); }
+  .vb-no     { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red-bd); }
+
+  .r-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 34px; color: var(--cream); margin-bottom: 5px;
+  }
+
+  .r-meta { font-size: 12px; color: var(--muted); font-weight: 300; }
+
+  .r-comp { margin-top: 16px; display: inline-flex; align-items: baseline; gap: 5px; }
+  .r-big { font-family: 'Libre Baskerville', serif; font-size: 54px; color: var(--accent2); line-height: 1; }
+  .r-denom { font-size: 18px; color: var(--muted); }
+
+  /* RISK INDICATOR */
+  .risk-bar-wrap {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 24px 0;
+  }
+
+  .risk-bar-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 10px;
+    display: flex; justify-content: space-between;
+  }
+
+  .risk-track { height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; position: relative; }
+  .risk-fill  { height: 100%; border-radius: 4px; transition: width 1s ease; }
+
+  .risk-zones {
+    display: flex; margin-top: 5px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; letter-spacing: 0.06em;
+  }
+  .rz { flex: 1; text-align: center; }
+
+  /* SCORE GRID */
+  .sgrid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 8px; margin: 20px 0;
+  }
+
+  .sc {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+
+  .sc-lbl {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 10px;
+  }
+
+  .sc-row { display: flex; align-items: center; gap: 8px; }
+  .sc-bg  { flex:1; height: 3px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
+  .sc-fill{ height: 100%; border-radius: 2px; transition: width 1s ease; }
+  .sc-val {
+    font-family: 'Barlow Condensed', monospace;
+    font-size: 15px; font-weight: 600;
+    width: 34px; text-align: right; flex-shrink: 0;
+  }
+
+  /* FLAGS */
+  .flags-box {
+    background: var(--risk-bg);
+    border: 1px solid var(--risk-bd);
+    border-radius: 4px;
+    padding: 18px 20px; margin-bottom: 14px;
+  }
+
+  .flags-box h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--risk); margin-bottom: 10px;
+  }
+
+  .fi {
+    font-size: 12px; color: var(--muted);
+    padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    line-height: 1.5;
+  }
+  .fi:last-child { border-bottom: none; }
+  .fi strong { color: var(--risk); }
+
+  /* RISK PROFILE */
+  .risk-profile {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 18px 20px; margin-bottom: 16px;
+  }
+
+  .risk-profile h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+  }
+
+  .risk-profile p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+  /* WORKABLE */
+  .wbox {
+    background: var(--slate-mid);
+    border: 1px solid var(--accent-bd);
+    border-radius: 4px; padding: 20px; margin-top: 20px;
+  }
+
+  .wbox h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--cream); margin-bottom: 5px;
+  }
+
+  .wbox p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+  .wtext {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid var(--border);
+    border-radius: 3px; padding: 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px; color: var(--muted);
+    white-space: pre-wrap; line-height: 1.7; margin-bottom: 10px;
+  }
+
+  .btn-copy {
+    font-size: 12px; color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border2);
+    border-radius: 3px; padding: 7px 14px;
+    cursor: pointer; transition: all 0.15s;
+    font-family: 'Barlow', sans-serif;
+  }
+  .btn-copy:hover { background: rgba(255,255,255,0.08); color: var(--cream); }
+
+  .exp-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+
+  @media (max-width: 560px) {
+    .header { padding: 0 14px; }
+    .main { padding: 24px 14px 80px; }
+    .frow { grid-template-columns: 1fr; }
+    .sgrid { grid-template-columns: 1fr 1fr; }
+    .lw { gap: 4px; }
+    .lo { min-width: 58px; padding: 7px 3px; font-size: 10px; }
+    .prog-strip { display: none; }
+  }
+
+  @media print {
+    body::before { display: none; }
+    body { background: white; color: #111; }
+    .header { position: static; background: #1b2332; }
+    .btn-primary, .btn-ghost, .btn-copy, .exp-row { display: none !important; }
+    .wbox { background: #1b2332; }
+  }
+
+.screen{display:none}.err{display:none;color:#ffb4ac;margin:16px 0}
+.q-block{margin:24px 0;padding:12px 0;border-bottom:1px solid var(--border)}
+.missing{outline:1px solid salmon}.so{text-align:left;width:100%}
+.lo{min-width:108px;white-space:normal;height:auto}
+.attest{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+#f-attest{width:20px;flex:none}button:disabled{opacity:.55;cursor:wait}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="h-emblem"><span>NWA</span></div>
+  <div class="h-name">
+    Work Style &amp; Judgement Assessment
+    <small>Talent Acquisition</small>
+  </div>
+  <div class="h-sep"></div>
+  <div class="h-tag">IT Support Specialist</div>
+  <div class="h-right" id="hRight" style="display:none">
+    <div class="prog-strip">
+      <span class="prog-num" id="prog-num">0 / 60</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ═══════ WELCOME ═══════ -->
+  <div id="screen-welcome">
+    <div class="w-overline">IT Support Specialist · Information Technology</div>
+    <h2 class="w-title">Work Style<br>&amp; <em>Judgement</em> Assessment</h2>
+    <p class="w-desc">
+      This assessment is part of our hiring process for the IT Support Specialist position.
+      Answer honestly based on how you work. Choose one response per question.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat"><div class="stat-val">60</div><div class="stat-lbl">Questions</div></div>
+      <div class="stat"><div class="stat-val">20</div><div class="stat-lbl">Minutes</div></div>
+      <div class="stat"><div class="stat-val">6</div><div class="stat-lbl">Sections</div></div>
+    </div>
+
+    <div class="cform">
+      <div class="frow">
+        <div class="fg"><label>First Name *</label><input type="text" id="i-fn" placeholder="Jane"></div>
+        <div class="fg"><label>Last Name *</label><input type="text" id="i-ln" placeholder="Smith"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Email *</label><input type="email" id="i-em" placeholder="jane@email.com"></div>
+        <div class="fg"><label>Phone *</label><input type="tel" id="i-ph" placeholder="(555) 000-0000"></div>
+      </div>
+      <div class="fg" style="margin-bottom:12px">
+        <label>Position Applied For</label>
+        <input type="text" id="i-pos" value="IT Support Specialist" readonly>
+      </div>
+    </div>
+
+    <div class="err" id="err-welcome" role="alert">Please complete every field with a valid email address.</div>
+  <button class="btn-primary" id="continue" onclick="goMonitor()">Continue →</button>
+  </div>
+
+<section class="screen" id="s-monitor">
+  <div class="w-overline">Before you begin</div>
+  <div class="cform">
+    <p class="w-desc">This assessment records when you start, how long each part takes, and whether you leave this page while it is open. Please complete it yourself, in one sitting if you can. If you need an accommodation to complete this assessment, contact your recruiter before you begin.</p>
+    <label class="attest"><input type="checkbox" id="f-attest" onchange="attestChanged()"><span>I will complete this assessment myself, without help from another person or an AI tool.</span></label>
+  </div>
+  <button class="btn-primary" id="btn-begin" disabled onclick="beginAssessment()">Begin</button>
+</section>
+
+  <!-- ═══════ ASSESSMENT ═══════ -->
+  <div id="screen-assessment">
+    <div class="sec-label" id="sec-label">Section 1 of 6</div>
+    <div class="sec-title" id="sec-title">IT Support Specialist</div>
+    <div class="sec-sub"   id="sec-sub">Questions 1–5</div>
+    <div id="qcont"></div>
+    <div class="err" id="err-part" role="alert">Please answer every question in this section.</div><div class="q-nav">
+      <span class="nav-info" id="nav-info"></span>
+      <div class="nav-btns">
+        <button class="btn-ghost" id="btn-prev" onclick="prevPart()">← Back</button>
+        <button class="btn-primary" id="btn-next" onclick="nextPart()">Next Section →</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════ THANK YOU ═══════ -->
+  <div id="screen-thankyou">
+    <div class="thank-card">
+      <div class="thank-icon">✓</div>
+      <h2 class="thank-h">Assessment Submitted</h2>
+      <p class="thank-p">Your responses have been received. The hiring team will review your assessment as part of the candidate review process.</p>
+      <div class="submit-error" id="submit-error"></div>
+    </div>
+  </div>
+
+</main>
+<script>
+const ASSESSMENT_ID = "ITSS-v1.0";
+const ITEMS = [{"n": 1, "k": "l", "q": "I close out the follow-ups I promise without being reminded."}, {"n": 2, "k": "l", "q": "It is fine to read a user's email while I fix their mailbox."}, {"n": 3, "k": "m", "q": "Three tickets arrive within a minute. A senior executive's email signature is wrong. A dispatcher cannot sign in to a CAD workstation, and the communications center is short one console. An EMT's tablet will not sync patient records, but the crew is between calls and can finish charts later. You can work one at a time.", "o": ["Fix the executive's signature first, since that person is the most senior one waiting.", "Start with the EMT's tablet, since patient records are involved.", "Work the dispatcher's CAD sign-in first, then the tablet, then the signature.", "Ask your manager which ticket to take first."]}, {"n": 4, "k": "l", "q": "I report close calls that no one else saw."}, {"n": 5, "k": "m", "q": "A bin of retired company phones is waiting for the recycling vendor. They have been wiped and taken off the asset inventory, but they stay company property until the vendor picks them up. A coworker says, \"Take one if you want. Nobody counts them.\"", "o": ["Leave the phones in the bin, and tell your coworker they stay there.", "Take one; it is wiped, off the inventory, and headed for scrap anyway.", "Ask your manager whether staff are allowed to take retired phones.", "Leave the phones in the bin and say nothing to your coworker."]}, {"n": 6, "k": "l", "q": "I act on corrections from coworkers who know less about IT than I do."}, {"n": 7, "k": "m", "q": "Your manager has your promise: 12 tablets set up and installed at Fife station by Thursday. On Tuesday, a switch fails at Burlington and two new-hire setups land on you. You cannot do all three by Thursday. The other IT specialist is also behind this week. Your manager is in the office today.", "o": ["Ask the other IT specialist, though also behind, to take one new-hire setup, and keep Thursday.", "Work all three, and tell your manager on Thursday how many tablets are left.", "Take on all three without raising it; you have handled heavier weeks and always delivered.", "Tell your manager today that the tablets slip to Monday unless something else moves, and let the manager choose."]}, {"n": 8, "k": "l", "q": "In all my work and schooling, I have never had to correct anything I wrote or entered."}, {"n": 9, "k": "l", "q": "It is fine to run my own quick errands in a company car."}, {"n": 10, "k": "m", "q": "A paramedic's tablet lost its connection mid-shift. At the station, in front of his crew, he says loudly that IT \"never fixes anything.\" Part of that is wrong: you fixed his last two tickets the same day. Today's cause is a damaged antenna cable on the unit.", "o": ["Tell him, in front of the crew, that his last two tickets were fixed the same day.", "Replace the cable and test the tablet. Then, privately, tell him his last two tickets were fixed same day.", "Replace the cable, test the tablet, and let the comment go.", "Do a quick temporary fix, and report him to his supervisor for being rude."]}, {"n": 11, "k": "l", "q": "I tell my manager about my own mistakes before anyone else finds them."}, {"n": 12, "k": "m", "q": "Yesterday you closed a dispatcher's ticket for a headset that kept cutting out. You tested it at your desk, and it worked. You did not test it at her console. Today it failed again during a call. Your manager asks what happened.", "o": ["Explain that headset faults are hard to reproduce and often come back.", "Say you closed it without testing at her console, and that you will test it there now.", "Say it tested fine; you have fixed enough headsets to know this one is an odd case.", "Say it tested fine at your desk, and that you will look at it again today."]}, {"n": 13, "k": "l", "q": "I use slow time at work to learn systems I rarely support."}, {"n": 14, "k": "m", "q": "You are on call at 2 a.m. A field supervisor reports that three ambulances lost CAD and GPS in the last ten minutes. Crews can still use the radio. Your on-call procedure says to call the IT Manager for any outage affecting more than one unit.", "o": ["Troubleshoot for thirty minutes first, so you do not wake the IT Manager for nothing.", "Tell the supervisor to have crews use the radio, and work on it at the start of the day.", "Call the IT Manager now, and leave the problem for the IT Manager to work.", "Call the IT Manager now, then keep working the problem and update the field supervisor."]}, {"n": 15, "k": "l", "q": "It is fine to correct a teammate in front of a user."}, {"n": 16, "k": "m", "q": "You told a dispatcher in her first month that you would set up her second monitor on Friday morning. On Thursday afternoon, your manager assigns you a Friday-morning repair at Fife. The monitor setup will have to wait until Monday.", "o": ["Tell the dispatcher on Thursday that it moves to Monday, and why.", "Set it up Monday; she will see Friday that it has not been done.", "Try to fit both in Friday; you have done bigger days. Tell her if it does not work.", "Ask her supervisor to let her know the setup is delayed."]}, {"n": 17, "k": "l", "q": "It is fine to skip a safety step to get an ambulance back on the road sooner."}, {"n": 18, "k": "l", "q": "I use my admin access only for the ticket I am working on."}, {"n": 19, "k": "m", "q": "You set up a tablet for a new EMT in her first week. At the station, in front of her crew, she says you \"didn't finish the job\": the patient record app is missing, and there is no quick guide. The app is installed in another folder. You did forget the guide you promised.", "o": ["Tell the crew the app was installed all along, then send her the guide.", "Show her the app, send her the guide, and leave it at that.", "Show her the app, send the guide today, and later tell her privately where the app was.", "Point out the app was installed; you have set up hundreds of these and do not miss apps."]}, {"n": 20, "k": "l", "q": "Security rules should apply to IT staff the same as to everyone else."}, {"n": 21, "k": "m", "q": "You are fixing a sync problem in the EHR system, with admin access to patient records. You see that your neighbor was transported last night. Staff may open a patient's record only when their work requires it. This ticket does not need his record. You wonder whether he is okay.", "o": ["Open his record briefly to see that he is okay, and tell no one.", "Finish the fix, then text your neighbor to ask how he is doing.", "Finish the fix without opening it, and ask your manager whether you may check on him.", "Finish the fix without opening his record, and say nothing about it to anyone."]}, {"n": 22, "k": "l", "q": "It is fine to back out of an on-call shift I agreed to cover."}, {"n": 23, "k": "l", "q": "At some point in my work or schooling, I have taken longer to finish something than I said I would."}, {"n": 24, "k": "m", "q": "You are running cable in a station ceiling. NWA policy requires a second person to hold any ladder over eight feet. Yours is ten feet. The only other person at the station just left on a call. Fleet needs the bay cleared by noon. You need ten more minutes up the ladder.", "o": ["Do it carefully alone; you have been up hundreds of ladders and know how to stay safe.", "Stop, tell fleet the bay will not be clear by noon, and come back with a second person.", "Switch to a shorter ladder and reach the rest of the way.", "Wait for the crew to return, then finish with one of them holding the ladder."]}, {"n": 25, "k": "l", "q": "I help every person the same way, whatever their job title."}, {"n": 26, "k": "m", "q": "You are sending a remote wipe to a lost phone. A wipe cannot be undone, so policy is to match the serial number to the ticket first. Mid-check, a dispatcher on the spare console calls about a dead keyboard, a paramedic walks up waiting to get back in service, and your manager messages.", "o": ["Finish the check and send the wipe. Write down all three requests, then work through the list.", "Stop the serial check, handle the three, then start the check over from the beginning.", "Finish the check and send the wipe, then handle the three as they come back to mind.", "Handle all four at once; you have done many wipes and would catch a wrong serial."]}, {"n": 27, "k": "l", "q": "Most repeat IT problems are caused by users, not by the fix."}, {"n": 28, "k": "m", "q": "The printer at Fife station stopped printing. Crews need it for paperwork this shift. You are at Mountlake Terrace, about an hour away. The only person at the station is a vehicle cleaner who is willing to help. No one has reported other network problems at Fife.", "o": ["Drive to Fife now to look at it yourself.", "Tell the cleaner it is not her job, and wait for a supervisor to call it in.", "Walk the cleaner through checking the power and cable by phone before deciding whether to drive.", "Log the ticket and look at it on your next trip to Fife."]}, {"n": 29, "k": "l", "q": "I do my share of dull team jobs, like organizing the deployment shelves."}, {"n": 30, "k": "m", "q": "NWA now requires everyone in IT to use a separate admin account, with its own sign-in, for all admin work. It adds about a minute to many tickets.", "o": ["Use it for all admin work, and suggest ways to speed it up for the whole team.", "Ask your manager to exempt staff with long, clean security records, like yours.", "Use it for all admin work and say nothing about it.", "Use your regular account for quick admin tasks when the queue is busy."]}, {"n": 31, "k": "l", "q": "I give people advance notice before I miss a time I promised."}, {"n": 32, "k": "m", "q": "You are on call. A 1 a.m. call about a dispatch printer takes 40 minutes of work from home. NWA pays on-call work for the actual time worked, with no minimum. A coworker says most people enter one hour for any call. Nobody checks.", "o": ["Enter one hour, like everyone else.", "Enter 40 minutes, and ask your manager whether rounding to an hour is allowed.", "Enter nothing; 40 minutes is not worth the paperwork.", "Enter the 40 minutes you worked."]}, {"n": 33, "k": "l", "q": "New employees have little to teach me about my job."}, {"n": 34, "k": "m", "q": "Your ticket queue is empty for the last hour of your shift. This month you have fixed the same hotspot problem three times. There is no knowledge base article for it. No one has assigned you anything.", "o": ["Note the hotspot problem for the next team meeting so someone can write it up.", "Write a short knowledge base article on the hotspot fix.", "Watch the queue so you can grab the next ticket fast.", "Skip it; you know the fix by heart, and articles are for people still learning."]}, {"n": 35, "k": "l", "q": "I speak up about a coworker's unsafe lift, even at a cost to my own work."}, {"n": 36, "k": "l", "q": "A quick spoken handoff is enough for a half-finished ticket."}, {"n": 37, "k": "m", "q": "Dispatchers report that CAD is slow. The CAD vendor says the problem is NWA's network. Your tests show the network is normal, and other systems are fast. Dispatchers are still working, but slowly.", "o": ["Accept the vendor's answer and start checking the network again.", "Tell dispatch it is a vendor problem, and close the ticket.", "Send the vendor your test results, ask them to check their side, and keep dispatch updated.", "Ask the IT Manager to call the vendor's management and push them."]}, {"n": 38, "k": "l", "q": "In all my work and schooling, I have never made a single mistake."}, {"n": 39, "k": "m", "q": "You start your on-call week. The coworker coming off on-call left three open tickets with no notes, including a half-finished switch swap at Burlington. No one assigned them to you. He is in the office today.", "o": ["Take the switch swap now, ask him for the missing details, and tell him directly the notes were missing.", "Take all three and work out the details yourself, so there is no friction.", "Ask the IT Manager to have him come back and finish his tickets.", "Redo all three your own way; you know this network better than he does."]}, {"n": 40, "k": "l", "q": "I return spare company cables to the IT stock."}, {"n": 41, "k": "f", "q": "Which is more like you?", "o": ["I tell the person waiting as soon as I see a commitment will slip, even if it shows I took on too much.", "I work to recover a slipping commitment myself before raising it, so I do not worry people early."]}, {"n": 42, "k": "m", "q": "Two password-reset requests arrive five minutes apart. The first is from a vehicle cleaner in her first week. The second is from a senior executive. Both are locked out of email, and neither has a deadline today. Each reset takes ten minutes.", "o": ["Do the executive's first; senior staff time costs the company more.", "Do the executive's first; you have learned which requests leaders notice.", "Ask your manager which one to do first.", "Do the cleaner's first, and tell the executive when to expect the reset."]}, {"n": 43, "k": "l", "q": "Team members with strong records should get first pick of the easier assignments."}, {"n": 44, "k": "m", "q": "Fleet assigned a new employee in his first week to help you at a station. A 70-pound network unit must go onto a shelf in the equipment room. NWA requires two people for lifts over 50 pounds. He starts lifting it alone while you finish a cable. Stopping him will delay your cable work.", "o": ["Tell him to be careful, and finish your cable first.", "Stop him, set down your cable work, and lift it with him.", "Tell him to wait until your cable is done, then lift it together.", "Let him go; you have watched enough lifts to see he knows what he is doing."]}, {"n": 45, "k": "l", "q": "I follow rules I disagree with."}, {"n": 46, "k": "m", "q": "A new hire cannot sign in on her first morning. Her supervisor is waiting to start training in ten minutes. You find her Microsoft 365 license was never assigned. Assigning licenses is part of your job.", "o": ["Have her sign in with her supervisor's account for today.", "Assign the license and leave; it should work now.", "Assign the license, wait while she signs in, and note the missed step in the onboarding ticket.", "Open a ticket for the license, and have her supervisor start training without her."]}, {"n": 47, "k": "m", "q": "Another IT specialist closed a dispatcher's ticket for a headset that kept cutting out. He tested it at his desk, not at her console. Today it failed again during a call. Your manager asks you what you know.", "o": ["Say he tested it at his desk, not at her console, and offer to test it there now.", "Say he has been getting careless with tickets lately.", "Say headset faults are hard to reproduce and often come back.", "Tell your manager to ask him, since it was his ticket."]}, {"n": 48, "k": "l", "q": "I update the ticket each time I stop working on it."}, {"n": 49, "k": "m", "q": "Each month you run a backup check on the dispatch system and sign the check log. This month the check failed partway, and the log is due today. Rerunning it takes three hours. Your manager reviews the log tomorrow.", "o": ["Sign the log as passed, and rerun the check later this week.", "Log the check as failed, tell your manager today, and start the rerun.", "Mark it incomplete and rerun next month; you have run it many times and it always passes.", "Leave the log blank today, and rerun the check tomorrow before telling anyone."]}, {"n": 50, "k": "l", "q": "Employees who are rude to the help desk can wait longer for help."}, {"n": 51, "k": "m", "q": "This morning, a network change you made cut the communications center's phones for ten minutes before you undid it. Your manager wants your written account by noon. A new hire's laptop is also due to her supervisor at noon. You can finish only one by noon.", "o": ["Write your account by noon, and deliver the laptop when it is done.", "Finish the laptop by noon, and send your account when you can.", "Do the laptop; you know what happened and can write it up from memory next week.", "Write your account by noon, and tell the supervisor now that the laptop will be at 1 p.m."]}, {"n": 52, "k": "l", "q": "I finish work to the standard, not to the minimum that will pass."}, {"n": 53, "k": "l", "q": "At some point in my work or schooling, I have put off a task I did not want to do."}, {"n": 54, "k": "m", "q": "You need two hours to install a tablet mount in an ambulance. Fleet says the unit must be back in service by 10 a.m. It is 9:15. The same unit is scheduled out of service on Thursday for maintenance.", "o": ["Start now, and work fast to finish by 10.", "Start now, and tell fleet the unit will be back at 11:15.", "Schedule the install for Thursday's maintenance and confirm it with fleet.", "Ask fleet to find another unit to cover until 11:15."]}, {"n": 55, "k": "l", "q": "I would rather do a shared task my own way than talk it through with a teammate."}, {"n": 56, "k": "m", "q": "Your manager says your ticket notes are too short. Twice this month, a teammate could not tell what you had already tried. You think your notes cover what matters.", "o": ["Take the note, and from now on record what you tried and what you changed in every ticket.", "Ask to see the two tickets, then adjust your notes based on what was missing.", "Explain that short notes let you close more tickets.", "Explain that you close more tickets than anyone, so short notes are working."]}, {"n": 57, "k": "l", "q": "I would report a teammate who looked at records without a work reason."}, {"n": 58, "k": "l", "q": "I ask for help with heavy equipment rather than lift it alone."}, {"n": 59, "k": "l", "q": "A mistake caused partly by an unclear request is still partly mine."}, {"n": 60, "k": "l", "q": "Trips to the farthest stations should rotate fairly through the team."}];
+const SCALE = ["Strongly disagree","Disagree","Agree","Strongly agree"];
+const LETTERS = ["A","B","C","D"];
+const PER_PART = 10, PARTS = Math.ceil(ITEMS.length / PER_PART);
+
+const S = {
+  candidate:{}, attestation:false, attestation_time:null, start_time:null,
+  part_completed:{}, item_times:{}, answers:{},
+  away_events:[], copy_events:0, submission_time:null
+};
+let part = 0, inItems = false, awayStart = null;
+const now = () => new Date().toISOString();
+
+function show(id){
+  for(const screen of ['screen-welcome','s-monitor','screen-assessment','screen-thankyou'])
+    document.getElementById(screen).style.display=screen===id?'block':'none';
+  window.scrollTo(0,0);
+}
+function goMonitor(){
+  const v = id => document.getElementById(id).value.trim();
+  const c = {firstName:v('i-fn'),lastName:v('i-ln'),name:v('i-fn')+' '+v('i-ln'), email:v('i-em'), phone:v('i-ph'), position:v('i-pos')};
+  const ok = c.firstName && c.lastName && c.phone && c.position && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email);
+  document.getElementById('err-welcome').style.display = ok ? 'none' : 'block';
+  if(!ok) return;
+  S.candidate = c; show('s-monitor');
+}
+function attestChanged(){
+  const on = document.getElementById('f-attest').checked;
+  S.attestation = on; S.attestation_time = on ? now() : null;
+  document.getElementById('btn-begin').disabled = !on;
+}
+function beginAssessment(){
+  if(!S.attestation) return;
+  S.start_time = now(); inItems = true;
+  document.getElementById('hRight').style.display = 'flex';
+  show('screen-assessment'); renderPart();
+}
+
+function esc(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+function renderPart(){
+  document.getElementById('sec-sub').textContent='Questions '+(part*10+1)+'–'+(part*10+10)+' of 60';
+  const box = document.getElementById('qcont'); box.innerHTML = '';
+  const slice = ITEMS.slice(part*PER_PART, part*PER_PART+PER_PART);
+  slice.forEach(it=>{
+    const card = document.createElement('div'); card.className='q-block'+(S.answers[it.n]?' answered':''); card.id='card-'+it.n;
+    let h = '<div class="q-num">Question '+it.n+' of '+ITEMS.length+'</div><div class="q-text">'+esc(it.q)+'</div>';
+    if(it.k==='l'){
+      h += '<div class="lw" role="radiogroup" aria-label="Question '+it.n+'">';
+      SCALE.forEach((lab,i)=>{ const L=LETTERS[i]; h += '<button type="button" class="lo" role="radio" aria-checked="'+(S.answers[it.n]===L)+'" data-n="'+it.n+'" data-l="'+L+'">'+lab+'</button>'; });
+      h += '</div>';
+    } else {
+      h += '<div class="so-wrap" role="radiogroup" aria-label="Question '+it.n+'">';
+      it.o.forEach((o,i)=>{ const L=LETTERS[i]; h += '<button type="button" class="so" role="radio" aria-checked="'+(S.answers[it.n]===L)+'" data-n="'+it.n+'" data-l="'+L+'"><span class="so-letter">'+L+'</span><span class="so-text">'+esc(o)+'</span></button>'; });
+      h += '</div>';
+    }
+    card.innerHTML = h; box.appendChild(card);
+  });
+  box.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.n,b.dataset.l)));
+  document.getElementById('sec-label').textContent = 'Section '+(part+1)+' of '+PARTS;
+  document.getElementById('btn-prev').style.visibility = part===0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').textContent = part===PARTS-1 ? 'Submit' : 'Next section';
+  document.getElementById('err-part').style.display='none';
+  updateProgress();
+}
+function choose(n,L){
+  const t = now();
+  if(!S.item_times[n]) S.item_times[n] = {first_selected:t, last_changed:t};
+  else if(S.answers[n]!==L) S.item_times[n].last_changed = t;
+  S.answers[n] = L;
+  const card = document.getElementById('card-'+n);
+  card.classList.add('answered'); card.classList.remove('missing');
+  card.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.l===L)));
+  updateProgress();
+}
+function updateProgress(){
+  const a = Object.keys(S.answers).length;
+  document.getElementById('prog-num').textContent = a+' / '+ITEMS.length;
+  document.getElementById('prog-fill').style.width = (100*a/ITEMS.length)+'%';
+  const slice = ITEMS.slice(part*PER_PART, part*PER_PART+PER_PART);
+  document.getElementById('nav-info').textContent = slice.filter(i=>S.answers[i.n]).length+' of '+slice.length+' answered';
+}
+function nextPart(){
+  const slice = ITEMS.slice(part*PER_PART, part*PER_PART+PER_PART);
+  const missing = slice.filter(i=>!S.answers[i.n]);
+  if(missing.length){
+    missing.forEach(i=>document.getElementById('card-'+i.n).classList.add('missing'));
+    document.getElementById('err-part').style.display='block';
+    document.getElementById('card-'+missing[0].n).scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  S.part_completed[part+1] = now();
+  if(part===PARTS-1){ submit(); return; }
+  part++; renderPart(); window.scrollTo(0,0);
+}
+function prevPart(){ if(part>0){ part--; renderPart(); window.scrollTo(0,0); } }
+
+/* Time away from the page: recorded silently, never shown to the candidate. */
+function markAway(){ if(inItems && awayStart===null) awayStart = {part: part+1, began: now(), t: Date.now()}; }
+function markBack(){
+  if(awayStart!==null){
+    S.away_events.push({part: awayStart.part, began: awayStart.began, duration_seconds: Math.round((Date.now()-awayStart.t)/1000)});
+    awayStart = null;
+  }
+}
+document.addEventListener('visibilitychange',()=>{ document.hidden ? markAway() : markBack(); });
+window.addEventListener('blur', markAway);
+window.addEventListener('focus', markBack);
+/* Copying is counted, never blocked. */
+document.addEventListener('copy', e=>{ if(inItems && e.target && e.target.closest && e.target.closest('#qcont')) S.copy_events++; else if(inItems){ const sel=window.getSelection(); if(sel && sel.anchorNode && document.getElementById('qcont').contains(sel.anchorNode)) S.copy_events++; } });
+
+function buildSubmission(){
+  return {
+    assessment_id: ASSESSMENT_ID,
+    candidate_name: S.candidate.name, candidate_email: S.candidate.email,
+    candidate_phone: S.candidate.phone, position_applied_for: S.candidate.position,
+    attestation: S.attestation, attestation_time: S.attestation_time,
+    start_time: S.start_time, part_completion_times: S.part_completed,
+    item_times: ITEMS.map(i=>({item: i.n, first_selected: (S.item_times[i.n]||{}).first_selected||null, last_changed: (S.item_times[i.n]||{}).last_changed||null})),
+    away_event_count: S.away_events.length, away_events: S.away_events,
+    copy_event_count: S.copy_events,
+    submission_time: S.submission_time,
+    answers: ITEMS.map(i=>S.answers[i.n]).join('')
+  };
+}
+
+const DCATS = [
+  { key:"Records Risk",         label:"Record Accuracy & Documentation", w:0.25 },
+  { key:"Situational Judgment", label:"IT Situational Judgment",    w:0.24 },
+  { key:"QA Discipline",        label:"Quality & Continuous Improvement",        w:0.22 },
+  { key:"Integrity",            label:"Personal Integrity",                w:0.20 },
+  { key:"Capacity",             label:"Load Capacity & Performance",       w:0.20 },
+  { key:"Resilience",           label:"Response to Feedback & Pressure",                  w:0.18 },
+  { key:"Boundaries",           label:"Access & Authority Boundaries",          w:0.17 },
+  { key:"Reliability",          label:"Reliability & Availability",        w:0.17 },
+  { key:"Conduct Risk",         label:"Entitlement & Team Support",        w:0.16 },
+  { key:"Safety",               label:"Safety & Injury Prevention",        w:0.14 },
+];
+const TOTAL_W = DCATS.reduce((a,c)=>a+c.w,0);
+function computeScores(){
+  const grps={};
+  QS.forEach(q=>{
+    if(q.g==='Validity')return;
+    const v=scoreQ(q,ans[q.id]);
+    if(!grps[q.g])grps[q.g]=[];
+    grps[q.g].push(v);
+  });
+  const avg={};
+  for(const g in grps){
+    const vals=grps[g];
+    avg[g]=vals.reduce((a,b)=>a+b,0)/vals.length;
+  }
+  let raw=0;
+  DCATS.forEach(({key,w})=>{ raw += (avg[key]||0)*w; });
+  const composite=raw/TOTAL_W;
+  return{avg,composite,score100:Math.round(((composite-1)/4)*100)};
+}
+
+function to100(v){ return Math.round((((v||0)-1)/4)*100); }
+
+
+function getRiskLevel(score100,flagCount){
+  if(flagCount>=6||score100<40) return{label:'High Risk',color:'var(--red)',pct:90};
+  if(flagCount>=4||score100<55) return{label:'Elevated Risk',color:'var(--risk)',pct:72};
+  if(flagCount>=2||score100<65) return{label:'Moderate Risk',color:'var(--amber)',pct:50};
+  if(score100>=80&&flagCount===0) return{label:'Low Risk',color:'var(--green)',pct:15};
+  return{label:'Low–Moderate Risk',color:'var(--green)',pct:28};
+}
+
+
+function getVerdict(score100,flagCount,avg,validity,cons){
+  const intS  = to100(avg['Integrity']);
+  const recS  = to100(avg['Records Risk']);
+  const qaS   = to100(avg['QA Discipline']);
+  const safeS = to100(avg['Safety']);
+  const resS  = to100(avg['Resilience']);
+  const sjS   = to100(avg['Situational Judgment']);
+  const relS  = to100(avg['Reliability']);
+  const capS  = to100(avg['Capacity']);
+  const bndS  = to100(avg['Boundaries']);
+
+  if(flagCount>=6||score100<40||recS<62||intS<60||qaS<60||sjS<60||safeS<58||bndS<58||resS<55||relS<55||capS<55)
+    return{label:'Do Not Advance',cls:'vb-no'};
+  if(validity&&validity.strongConcern)
+    return{label:'Review Further — Validity',cls:'vb-review'};
+  if(cons&&cons.marked)
+    return{label:'Review Further — Inconsistent',cls:'vb-review'};
+  if(score100>=85&&flagCount===0) return{label:'Recommended: Hire',cls:'vb-hire'};
+  if(score100>=75&&flagCount<=2)  return{label:'Hire with Review',cls:'vb-hire'};
+  if(score100>=65)                return{label:'Review Further',cls:'vb-review'};
+  return{label:'Do Not Advance',cls:'vb-no'};
+}
+
+const FLOW_URL='https://defaultb9fe31c2de0742529875da1c500446.c8.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/ddfb786929804c9a93a7200951d81891/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=CGqRhqDyIuK9G__4hCeP1zPm2Cl22iU4GKhi-Ai2fTI';
+// Proposed IT mapping. Each digit is the score for A, B, C, D in display order.
+// Agreement has no neutral choice. Validity items are excluded from the composite.
+const groups=[
+[12,36,48,49],[3,14,28,37,46],[13,27,34,52,56],[5,11,32,40,57,59],
+[7,26,51,54],[6,10,19,33],[2,9,18,20,21,30,45],[1,16,22,31,41],
+[15,25,29,39,42,43,47,50,55,60],[4,17,24,35,58]];
+const reverse=[2,9,15,17,22,27,33,36,43,50,55];
+const choices={3:'1352',5:'5143',7:'3215',10:'2541',12:'2514',14:'2135',16:'5123',
+19:'2451',21:'1235',24:'1514',26:'5431',28:'3152',30:'5341',32:'1425',34:'3521',
+37:'3152',39:'5322',41:'53',42:'2135',44:'2541',46:'1352',47:'5123',49:'1523',
+51:'3215',54:'1254',56:'4521'};
+const QS=ITEMS.map(i=>({...i,id:i.n,g:DCATS[groups.findIndex(g=>g.includes(i.n))]?.key||'Validity',
+ points:choices[i.n]||(reverse.includes(i.n)?'5421':'1245')}));
+const ans=S.answers;
+function scoreQ(q,a){return Number(q.points[LETTERS.indexOf(a)])}
+const probes=[
+'Ask how the candidate would document testing, exceptions and the next step.',
+'Ask how they would prioritize service impact and verify recovery.',
+'Ask how they would prevent a repeat ticket and share the fix.',
+'Ask how they would report the facts and take responsibility.',
+'Ask what they would pause, communicate and verify before proceeding.',
+'Ask how they would respond to criticism and keep the interaction productive.',
+'Ask which authorization is needed and how they would limit access.',
+'Ask when they would notify the person waiting and confirm a new commitment.',
+'Ask how they would keep service fair and communicate with teammates.',
+'Ask when they would stop work and obtain assistance.'
+];
+// Only designated risk responses count toward the six-flag threshold.
+const triggers={2:'CD',3:'A',4:'AB',5:'B',7:'C',9:'CD',10:'D',11:'AB',12:'C',14:'AB',
+17:'CD',18:'AB',20:'AB',21:'AB',22:'CD',24:'AC',26:'D',30:'D',32:'AC',35:'AB',36:'CD',
+37:'B',40:'AB',44:'D',45:'AB',46:'A',48:'AB',49:'ACD',50:'CD',51:'C',54:'A',57:'AB',58:'AB'};
+function answer(q){const a=ans[q.n],i=LETTERS.indexOf(a);return q.o?a+'. '+q.o[i]:SCALE[i]}
+function payload(){
+ const c=S.candidate, date=new Date(S.submission_time), role='IT Support Specialist';
+ const {avg,score100}=computeScores();
+ const flags=QS.filter(q=>triggers[q.n]?.includes(ans[q.n]));
+ const absolute=[8,38].filter(n=>'CD'.includes(ans[n]));
+ const denial=[23,53].filter(n=>'AB'.includes(ans[n]));
+ const checks=[...absolute,...denial];
+ const validity={concerns:Number(absolute.length===2)+Number(denial.length>0),
+ strongConcern:denial.length===2||(absolute.length===2&&denial.length>0)};
+ const status=validity.strongConcern?'Review required':validity.concerns?'Review':'Clear';
+ const verdict=getVerdict(score100,flags.length,avg,validity,null).label;
+ const floors=[62,60,60,60,55,55,58,55,0,58];
+ const stops=DCATS.flatMap(({key,label},i)=>to100(avg[key])<floors[i]?[label+' below '+floors[i]+'%']:[]);
+ if(flags.length>=6)stops.push('6 or more red flags');
+ if(score100<40)stops.push('Composite below 40');
+ const keys=['recordsRisk','situationalJudgment','qaDiscipline','integrity','capacity','resilience','boundaries','reliability','conductRisk','safety'];
+ const categoryScores=Object.fromEntries(DCATS.map(({key},i)=>[keys[i],to100(avg[key])]));
+ const review=flags.concat(validity.concerns?checks.map(n=>QS[n-1]):[]);
+ const gaps=flags.filter(q=>['QA Discipline','Situational Judgment'].includes(q.g)).length;
+ const details=review.map((q,i)=>[
+ 'Flagged Response '+(i+1)+' - Q'+q.n,
+ 'Type: '+(q.g==='Validity'?'Validity Check':['QA Discipline','Situational Judgment'].includes(q.g)?'Knowledge Gap':'Red Flag'),
+ 'Question: '+q.q,'Candidate Response: '+answer(q),
+ 'Recruiter Note: '+(q.g==='Validity'?'Clarify the response with an example of a delay or correction.':probes[DCATS.findIndex(d=>d.key===q.g)])].join('\n')).join('\n\n')||'None';
+ const report=['=== ITSS ASSESSMENT RESULTS ===',role,'','Candidate: '+c.name,'Email: '+c.email,
+ 'Phone: '+c.phone,'Position: '+c.position,'Date: '+date.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}),
+ '','RECOMMENDATION: '+verdict,'Composite Score: '+score100+' / 100',
+ 'Hard Stops: '+stops.length+(stops.length?' ('+stops.join(', ')+')':''),
+ '','--- CATEGORY SCORES ---',...DCATS.map(d=>d.label+': '+to100(avg[d.key])+'%'),
+ 'Validity Check: '+status,'','Character / Conduct Concerns: '+(flags.length-gaps),'Knowledge Gaps: '+gaps,
+ '','--- RED FLAG RESPONSES ---',details,'','--- SUMMARY ---',
+ 'The candidate completed all 60 questions. '+(flags.length?'Review '+flags.map(q=>'Q'+q.n).join(', ')+' with the candidate. ':'No designated risk responses were selected. ')+
+ (stops.length?'Thresholds triggered: '+stops.join(', ')+'. ':'')+(validity.concerns?'Review the validity responses. ':'')+'Confirm the assessment findings in a structured interview.',
+ '','Assessment: IT Support Specialist Assessment v1.0','NW Ambulance — Talent Acquisition · Confidential'].join('\n');
+ return {...buildSubmission(),firstName:c.firstName,lastName:c.lastName,email:c.email,phone:c.phone,position:c.position,
+ assessmentType:role,assessmentVersion:ASSESSMENT_ID,completionDate:S.submission_time.slice(0,10),
+ score:String(score100),compositeScore:score100,recommendation:verdict,redFlags:String(flags.length),
+ redFlagCount:flags.length,redFlagResponses:details,validityConcernCount:validity.concerns,
+ validityStrongConcern:validity.strongConcern,anchorConsistencyGap:'N/A',anchorConsistencyStatus:'Not assessed',
+ riskProfile:getRiskLevel(score100,flags.length).label,report,fullReport:report,categoryScores,rawAnswers:{...ans},
+ hardStops:stops,responseText:Object.fromEntries(QS.map(q=>[q.n,answer(q)]))};
+}
+let submitting=false;
+async function submit(){
+ if(submitting||!S.attestation||QS.some(q=>!LETTERS.slice(0,q.points.length).includes(ans[q.n])))return;
+ submitting=true;markBack();inItems=false;S.submission_time=now();
+ const el=id=>document.getElementById(id);
+ el('btn-next').textContent='Submitting…';el('screen-assessment').inert=true;
+ try{
+ const response=await fetch(FLOW_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});
+ if(!response.ok)throw Error();
+ el('hRight').style.display='none';show('screen-thankyou');
+ }catch{
+ submitting=false;inItems=true;el('screen-assessment').inert=false;el('btn-next').textContent='Retry submission';
+ el('err-part').textContent='Submission could not be confirmed. Please contact your recruiter before retrying.';
+ el('err-part').style.display='block';
+ }
+}
+</script>
+</body>
+</html>
